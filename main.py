@@ -16,7 +16,17 @@ TEXT = (
 )
 
 
+def check_line(line):
+    # Formula and example must mirror each other, so a
+    # stranger sees the slots and the payoff at once.
+    assert "[Name]" in line
+    assert "Maya," in line
+    assert line.count("2-line fix?") == 2
+    return line
+
+
 def main():
+    check_line(TEXT)
     assert "\n" not in TEXT and len(TEXT.split()) < 40, TEXT
     out = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
